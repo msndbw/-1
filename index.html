@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب الراتب التقاعدي</title>
+    <link rel="stylesheet" href="styles.css">
+<style type="text/css" id="dcoder_stylesheet">/* styles.css */
+body {
+    font-family: Arial, sans-serif;
+    direction: rtl;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 80%;
+    margin: 50px auto;
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+select, input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #28a745;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #218838;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #e9ecef;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 18px;
+    color: #333;
+}
+
+.notes {
+    margin-top: 30px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+}
+
+.notes h2 {
+    margin-top: 0;
+    color: #333;
+}
+
+.notes ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.notes ul li {
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.notes a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.notes a:hover {
+    text-decoration: underline;
+}</style></head>
+<body>
+    <div class="container">
+        <h1>حساب الراتب التقاعدي</h1>
+        <form id="pensionForm">
+            <div class="form-group">
+                <label for="subscriptionCategory">فئة الاشتراك:</label>
+                <select id="subscriptionCategory" name="subscriptionCategory">
+                    <option value="350000">الفئة الأولى - 350,000 دينار عراقي</option>
+                    <option value="455000">الفئة الثانية - 455,000 دينار عراقي</option>
+                    <option value="560000">الفئة الثالثة - 560,000 دينار عراقي</option>
+                    <option value="665000">الفئة الرابعة - 665,000 دينار عراقي</option>
+                    <option value="770000">الفئة الخامسة - 770,000 دينار عراقي</option>
+                    <option value="875000">الفئة السادسة - 875,000 دينار عراقي</option>
+                    <option value="980000">الفئة السابعة - 980,000 دينار عراقي</option>
+                    <option value="1085000">الفئة الثامنة - 1,085,000 دينار عراقي</option>
+                    <option value="1190000">الفئة التاسعة - 1,190,000 دينار عراقي</option>
+                    <option value="1295000">الفئة العاشرة - 1,295,000 دينار عراقي</option>
+                    <option value="1400000">الفئة الحادية عشر - 1,400,000 دينار عراقي</option>
+                    <option value="1505000">الفئة الثانية عشر - 1,505,000 دينار عراقي</option>
+                    <option value="1610000">الفئة الثالثة عشر - 1,610,000 دينار عراقي</option>
+                    <option value="1715000">الفئة الرابعة عشر - 1,715,000 دينار عراقي</option>
+                    <option value="1750000">الفئة الخامسة عشر - 1,750,000 دينار عراقي</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="serviceMonths">عدد أشهر الخدمة:</label>
+                <input type="number" id="serviceMonths" name="serviceMonths" required>
+            </div>
+            <button type="submit">حساب الراتب التقاعدي</button>
+        </form>
+        <div id="result" class="result"></div>
+        <div class="notes">
+            <h2>ملاحظات:</h2>
+            <ul>
+                <li>يعتمد على آخر 5 سنوات بأي فئة كنت.</li>
+                <li>يعتمد على عدد أشهر الخدمة.</li>
+                <li>النتيجة (تقدير) للراتب التقاعدي.</li>
+                <li>مصمم وفق معادلة المادة (35) و (36) من قانون التقاعد والضمان رقم 18 لسنة 2023.</li>
+            </ul>
+            <p>رابط مجموعتنا على الفيسبوك: <a href="https://www.facebook.com/groups/569095333771193/?ref=share&amp;mibextid=NSMWBT" target="_blank">اضغط هنا</a></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+
+<script type="text/javascript" id="dcoder_script">// script.js
+document.getElementById('pensionForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const subscriptionCategory = parseFloat(document.getElementById('subscriptionCategory').value);
+    const serviceMonths = parseFloat(document.getElementById('serviceMonths').value);
+
+    const pension = calculatePension(subscriptionCategory, serviceMonths);
+    const minPension = 350000;
+    const maxPension = subscriptionCategory * 0.8;
+
+    let finalPension = Math.max(pension, minPension);
+    finalPension = Math.min(finalPension, maxPension);
+
+    document.getElementById('result').innerHTML = `
+        <p>الراتب التقاعدي التقديري: ${finalPension.toLocaleString()} دينار عراقي</p>
+    `;
+});
+
+function calculatePension(subscriptionCategory, serviceMonths) {
+    return (2.5 / 100) * subscriptionCategory * serviceMonths / 12;
+}</script></body></html>
